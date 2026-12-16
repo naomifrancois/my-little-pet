@@ -1,3 +1,4 @@
+import routesConnexion from './routes/connexion.js';
 import express from 'express';
 import cors from 'cors';
 import routesAnimaux from './routes/animaux.js';
@@ -8,6 +9,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use('/api/animaux', routesAnimaux);
+app.use('/api', routesConnexion);
 
 app.use((req, res) => {
   res.status(404).json({ erreurs: ['Ressource introuvable.'] });
