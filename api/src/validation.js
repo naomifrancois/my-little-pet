@@ -22,3 +22,13 @@ export function validerAnimal(corps) {
 
   return erreurs;
 }
+
+const TYPES_ACTIONS = ['nourrir', 'jouer', 'soigner', 'dormir'];
+
+export function validerAction(corps) {
+  const erreurs = [];
+  if (!TYPES_ACTIONS.includes(corps.type)) {
+    erreurs.push('Le type doit être « nourrir », « jouer », « soigner » ou « dormir ».');
+  }
+  return erreurs;
+}
