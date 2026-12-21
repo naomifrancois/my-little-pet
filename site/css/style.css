@@ -1,0 +1,78 @@
+:root {
+    --rose: #ffd6e0;
+    --bleu: #cfe8ff;
+    --menthe: #d4f1e4;
+    --creme: #fff9f0;
+    --texte: #4a4458;
+    --accent: #b794f6;
+}
+
+[v-cloak] { display: none; }
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--creme);
+    color: var(--texte);
+}
+
+header {
+    background: var(--rose);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+header h1 { margin: 0; font-size: 1.5rem; }
+header a { color: var(--texte); text-decoration: none; }
+nav a { margin-left: 1rem; font-weight: 600; }
+nav a:hover { text-decoration: underline; }
+
+main { max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+
+footer { text-align: center; padding: 1.5rem; font-size: 0.85rem; opacity: 0.7; }
+
+label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+
+input, select {
+    width: 100%;
+    padding: 0.6rem;
+    border: 2px solid var(--bleu);
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 0.6rem 1.2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover { filter: brightness(1.08); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.erreur { color: #c0392b; font-weight: 600; }
+
+.carte {
+    background: white;
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* Barres de statistiques (page du jeu) */
+.stat { margin: 0.75rem 0; }
+.barre { background: var(--bleu); border-radius: 10px; height: 18px; overflow: hidden; }
+.barre > div { height: 100%; background: var(--menthe); border-right: 2px solid var(--accent); transition: width 0.4s; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
