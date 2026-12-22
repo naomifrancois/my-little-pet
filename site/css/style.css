@@ -76,3 +76,15 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .barre > div { height: 100%; background: var(--menthe); border-right: 2px solid var(--accent); transition: width 0.4s; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+
+/* Portrait de l'animal */
+.portrait {
+    display: block;
+    width: 200px;
+    max-width: 60%;
+    margin: 0 auto 1rem;
+}
+
+.portrait.petit {
+    width: 120px;
+}

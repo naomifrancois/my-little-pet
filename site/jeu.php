@@ -7,6 +7,7 @@ require __DIR__ . "/includes/entete.php";
 
     <form v-else-if="animal === null" class="carte" @submit.prevent="adopter">
         <h2>Adopte ton animal</h2>
+        <img class="portrait petit" :src="'images/' + espece + '.svg'" :alt="libelleEspece(espece)">
         <p>
             <label for="nom">Nom</label>
             <input id="nom" type="text" v-model="nom" maxlength="50" required>
@@ -24,6 +25,7 @@ require __DIR__ . "/includes/entete.php";
     </form>
 
     <div v-else class="carte">
+        <img class="portrait" :src="'images/' + animal.espece + '.svg'" :alt="libelleEspece(animal.espece)">
         <h2>{{ animal.nom }} <small>({{ libelleEspece(animal.espece) }})</small></h2>
         <p>Plus la barre est pleine, mieux va ton animal.</p>
 
