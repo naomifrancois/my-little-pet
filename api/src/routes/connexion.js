@@ -1,10 +1,36 @@
 import { Router } from 'express';
 import bcrypt from 'bcrypt';
-import { trouverUtilisateur } from '../donnees/utilisateurs.js';
+import { trouverUtilisateur, creerUtilisateur } from '../donnees/utilisateurs.js';
 import { creerJeton, supprimerJeton } from '../jetons.js';
 import { exigerConnexion } from '../middleware/auth.js';
+import { estObjet, validerInscription } from '../validation.js';
 
 const router = Router();
+
+// POST /api/inscription : corps { nom, courriel, motDePasse }
+router.post('/inscription', async (req, res) => {
+  if (!estObjet(req.body)) {
+    return res.status(400).json({ erreurs: ['Le corps de la requête doit être un objet JSON.'] });
+  }
+
+  const erreurs = validerInscription(req.body);
+  if (erreurs.length > 0) {
+    return res.status(400).json({ erreurs });
+  }
+
+  const nom = req.body.nom.trim();
+  const courriel = req.body.courriel.trim();
+
+  if (await trouverUtilisateur(courriel)) {
+    return res.status(409).json({ erreurs: ['Ce courriel est déjà utilisé.'] });
+  }
+
+  const motDePasseHache = await bcrypt.hash(req.body.motDePasse, 10);
+  const id = await creerUtilisateur(nom, courriel, motDePasseHache);
+
+  // Le joueur est connecté tout de suite
+  res.status(201).json({ jeton: creerJeton(id), nom });
+});
 
 // POST /api/connexion : corps { courriel, motDePasse }
 router.post('/connexion', async (req, res) => {

@@ -58,6 +58,9 @@ export function deconnexion() {
     return appeler('/deconnexion', 'POST');
 }
 
+export function inscription(nom, courriel, motDePasse) {
+    return appeler('/inscription', 'POST', { nom: nom, courriel: courriel, motDePasse: motDePasse });
+}
 // Animal 
 export function getMonAnimal() {
     return appeler('/animaux/moi');

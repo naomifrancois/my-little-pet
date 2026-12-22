@@ -8,3 +8,12 @@ export async function trouverUtilisateur(courriel) {
   );
   return lignes[0] ?? null;
 }
+
+// Crée l'utilisateur et rend son identifiant.
+export async function creerUtilisateur(nom, courriel, motDePasseHache) {
+  const [resultat] = await pool.execute(
+    'INSERT INTO utilisateurs (nom, courriel, mot_de_passe_hache) VALUES (?, ?, ?)',
+    [nom, courriel, motDePasseHache],
+  );
+  return resultat.insertId;
+}

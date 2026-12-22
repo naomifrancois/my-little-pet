@@ -22,6 +22,7 @@ require __DIR__ . "/includes/entete.php";
         </p>
         <p v-for="(e, i) in erreurs" :key="i" class="erreur">{{ e }}</p>
         <button type="submit" :disabled="envoi">Se connecter</button>
+        <p>Pas encore de compte ? <a href="inscription.php">Créer un compte</a></p>
     </form>
 </div>
 <script type="module" src="js/index.js"></script>
