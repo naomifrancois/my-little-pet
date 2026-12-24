@@ -2,11 +2,6 @@ import { pool } from '../bd.js';
 
 const COLONNES = 'id, nom, espece, faim, bonheur, sante';
 
-export async function listerAnimaux() {
-  const [animaux] = await pool.query(`SELECT ${COLONNES} FROM animaux ORDER BY id`);
-  return animaux;
-}
-
 // L'animal d'un joueur, ou null s'il n'en a pas encore.
 export async function trouverAnimalParUtilisateur(utilisateurId) {
   const [lignes] = await pool.execute(

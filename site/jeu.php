@@ -1,4 +1,5 @@
 <?php
+// jeu.php : la page du jeu. Le PHP ne fait que le cadre, Vue affiche l'animal.
 $titre = "Mon animal";
 require __DIR__ . "/includes/entete.php";
 ?>
@@ -43,6 +44,8 @@ require __DIR__ . "/includes/entete.php";
         <p v-if="score !== null">Score de la partie : {{ score }}</p>
         <p v-for="(e, i) in erreurs" :key="i" class="erreur">{{ e }}</p>
     </div>
+
+    <p v-if="!chargement"><a href="#" @click.prevent="seDeconnecter">Se déconnecter</a></p>
 </div>
 <script type="module" src="js/jeu.js"></script>
 <?php require __DIR__ . "/includes/pied.php"; ?>

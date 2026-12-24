@@ -1,19 +1,10 @@
 import { Router } from 'express';
-import {
-  listerAnimaux,
-  trouverAnimalParUtilisateur,
-  creerAnimal,
-} from '../donnees/animaux.js';
+import { trouverAnimalParUtilisateur, creerAnimal } from '../donnees/animaux.js';
 import { effectuerAction } from '../donnees/actions.js';
 import { exigerConnexion } from '../middleware/auth.js';
 import { estObjet, validerAnimal, validerAction } from '../validation.js';
 
 const router = Router();
-
-// GET /api/animaux : la liste des animaux
-router.get('/', async (req, res) => {
-  res.json(await listerAnimaux());
-});
 
 // GET /api/animaux/moi : l'animal du joueur connecté
 router.get('/moi', exigerConnexion, async (req, res) => {

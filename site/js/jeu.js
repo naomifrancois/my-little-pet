@@ -1,6 +1,6 @@
 // jeu.js : page du jeu. Adoption de l'animal, statistiques et actions.
 import { createApp, ref, computed, onMounted } from 'https://unpkg.com/vue@3.5/dist/vue.esm-browser.js';
-import { getMonAnimal, adopterAnimal, faireAction, messagesErreur } from './api.js';
+import { getMonAnimal, adopterAnimal, faireAction, deconnexion, messagesErreur } from './api.js';
 
 createApp({
     setup() {
@@ -89,11 +89,22 @@ createApp({
             envoi.value = false;
         }
 
+        async function seDeconnecter() {
+            try {
+                await deconnexion();
+            } catch (e) {
+                // jeton déjà invalide : on nettoie quand même
+            }
+            sessionStorage.removeItem('jeton');
+            sessionStorage.removeItem('nom');
+            window.location.href = 'index.php';
+        }
+
         onMounted(charger);
 
         return {
             animal, chargement, erreurs, nom, espece, envoi, message, score,
-            actions, stats, libelleEspece, adopter, agir,
+            actions, stats, libelleEspece, adopter, agir, seDeconnecter,
         };
     }
 }).mount('#app');
